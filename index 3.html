@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Хомяк — власник</title>
+<meta name="claude:search" content="Каса й облік для магазину мобільних аксесуарів «Хомяк» з ролями власника та працівників. Товари з кодами й залишками, кошик з знижками, календар продажів, огляд виручки та прибутку. Схожа на POS-систему.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#ffffff;--card:#f6f7f8;--tx:#22262b;--mu:#6b7280;--ac:#ff7a1a;--ac2:#fff;--bd:#d9dce1;--ok:#1f9d63;--bad:#d94b3a;--sh:0 4px 18px rgba(40,50,65,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--tx);font:16px/1.4 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.w{max-width:760px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ff9a3c,#ff5e1a);display:grid;place-items:center;font-size:26px;box-shadow:var(--sh)}
+.top h1{margin:0;font-size:18px;line-height:1.1}.top small{color:var(--mu)}
+.role{margin-left:auto;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--card);border:1px solid var(--bd)}
+.card{background:var(--card);border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:var(--sh);border:1px solid var(--bd)}
+.hero{background:linear-gradient(135deg,#4a5059,#272a30);color:#fff;border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:var(--sh)}
+.hero small{opacity:.85}.hero .big{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.st3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.st3 div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.st3 b{display:block;font-size:20px}.mu{color:var(--mu);font-size:13px}
+h3{margin:0 0 10px;font-size:15px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;margin-bottom:8px}
+.btn{width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(135deg,#ff9a3c,#ff5e1a);color:#fff;font:inherit;font-weight:800;box-shadow:0 6px 16px rgba(255,94,26,.35)}
+.sm{width:auto;padding:6px 10px;font-size:13px;margin:0;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--bad);font-weight:700;box-shadow:none;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.tile{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;box-shadow:var(--sh)}
+.tile:active{transform:scale(.97)}.tile.off{opacity:.45}
+.tile .pr{font-weight:800;color:var(--ac)}
+.code{font:700 11px ui-monospace,Menlo,monospace;color:var(--mu)}
+.low{color:var(--bad);font-weight:700}.stk{font-size:12px;color:var(--mu)}
+.line{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd)}.line:first-of-type{border-top:0}
+.line>div:first-child{flex:1}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:30px;height:30px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:18px}
+.seg{display:flex;gap:6px;margin-bottom:8px}
+.seg button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-weight:700}
+.seg button.on{background:var(--ac);color:var(--ac2);border-color:var(--ac)}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:6px 0 10px}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:800}
+.hd button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:6px 14px;font-size:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dh{text-align:center;font-size:11px;color:var(--mu)}
+.d{min-height:54px;border:1.5px solid transparent;border-radius:12px;padding:4px;font:inherit;font-size:12px;text-align:left;color:var(--tx);background:color-mix(in srgb,var(--ac) calc(var(--h,0)*1%),var(--bg))}
+.d b{display:block;font-size:10px;margin-top:3px;word-break:break-all}
+.d.t{border-color:var(--ac)}.d.sel{outline:2.5px solid var(--tx)}.d.e{visibility:hidden}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:var(--mu)}
+.bars i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#ff9a3c,#ff5e1a);min-height:3px}
+.hb{height:8px;border-radius:6px;background:linear-gradient(90deg,#ff9a3c,#ff5e1a);margin-top:4px}
+.rw{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--bd);align-items:center}.rw:first-of-type{border-top:0}
+.pi{display:flex;gap:6px}.pi input{margin:0;text-align:right}
+nav{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;pointer-events:none;z-index:5}
+nav div{pointer-events:auto;overflow-x:auto;display:flex;gap:4px;padding:6px;border-radius:24px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);width:100%;max-width:520px}
+nav button{flex:1 0 64px;border:0;background:transparent;color:var(--mu);font:inherit;font-size:11px;font-weight:700;padding:8px 2px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}nav button.on{background:var(--ac);color:var(--ac2)}
+#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:700;z-index:9;display:none}
+</style>
+</head>
+<body>
+<div class="w"><div class="top"><div class="logo">🐹</div><div><h1>Хомяк</h1><small>Мобільні аксесуари</small></div><div class="role" id="role"></div></div><div id="app"></div></div>
+<nav><div id="nav"></div></nav><div id="toast"></div>
+<script>
+var MODE='owner';
+var db,user,isAdmin=false,sess=null,owner=false,me={id:'',name:''},P=[],C={},S=[],ST={},LG=[],RQ={},CR={},SH=[],shSel='',cfg,tab='',cur=new Date(),sel,cart=[],q='',pay='cash',delId=null,ready=false,stReady=false,err='',lmode=(MODE=='owner'?'own':'emp'),lerr='',fl='all';
+sel=dk(new Date());
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return (Math.round(n*100)/100).toLocaleString('uk-UA')+' ₴'}
+function p2(n){return String(n).padStart(2,'0')}
+function dk(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function tm(d){return p2(d.getHours())+':'+p2(d.getMinutes())}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2600)}
+function nm(id){return id=='owner'?'Власник':(ST[id]&&ST[id].name)||id||'—'}
+function sold(id){var n=0;S.forEach(function(s){s.items.forEach(function(i){if(i.pid==id)n+=i.qty})});return n}
+function stock(p){return (p.stock0||0)-sold(p.id)}
+function inCart(id){var c=cart.filter(function(x){return x.pid==id})[0];return c}
+function sum(){return cart.reduce(function(a,c){var p=P.filter(function(x){return x.id==c.pid})[0];return a+(p?p.price*c.qty:0)},0)}
+function mine(){return owner?(fl=='all'?S:S.filter(function(s){return s.by==fl})):S.filter(function(s){return s.by==me.id})}
+
+/* ===== Локальна база (без claude.ai): дані зберігаються в браузері цього пристрою ===== */
+var LS=(function(){
+ var K='homyak_db_v1',L={};
+ function load(){try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return {}}}
+ function save(d){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){toast('Сховище браузера недоступне')}}
+ function note(c){(L[c]||[]).forEach(function(f){f()})}
+ window.addEventListener('storage',function(e){if(e.key==K)Object.keys(L).forEach(note)});
+ function snapC(c,o){var d=load()[c]||{},docs=Object.keys(d).map(function(id){return {id:id,data:function(){return JSON.parse(JSON.stringify(d[id]))}}});
+  if(o&&o.f)docs.sort(function(a,b){var x=a.data()[o.f],y=b.data()[o.f];return (x<y?-1:x>y?1:0)*(o.dir=='desc'?-1:1)});if(o&&o.n)docs=docs.slice(0,o.n);return {docs:docs}}
+ function sub(c,o,cb){var f=function(){cb(snapC(c,o))};(L[c]=L[c]||[]).push(f);setTimeout(f,0)}
+ function coll(c,o){return {onSnapshot:function(cb){sub(c,o,cb)},add:function(v){var d=load();d[c]=d[c]||{};var id='d'+Date.now()+Math.random().toString(36).slice(2,6);d[c][id]=v;save(d);note(c);return Promise.resolve({id:id})},
+  orderBy:function(f,dir){var oo={f:f,dir:dir,n:0};var r=coll(c,oo);r.limit=function(n){oo.n=n;return r};return r}}}
+ function doc(p){var i=p.indexOf('/'),c=p.slice(0,i),id=p.slice(i+1);
+  function w(fn){var d=load();d[c]=d[c]||{};fn(d[c]);save(d);note(c);return Promise.resolve()}
+  return {set:function(v){return w(function(x){x[id]=v})},update:function(v){return w(function(x){x[id]=Object.assign({},x[id]||{},v)})},
+   delete:function(){return w(function(x){delete x[id]})},
+   onSnapshot:function(cb){var f=function(){var x=(load()[c]||{})[id];cb({exists:x!==undefined,data:function(){return x}})};(L[c]=L[c]||[]).push(f);setTimeout(f,0)}}}
+ return {collection:function(c){return coll(c)},doc:doc};
+})();
+(async function init(){
+ setTimeout(function(){if(!ready&&!err){err='Не вдалося завантажити дані. Відкрийте посилання в claude.ai, увійдіть в акаунт і попросіть власника надати вам доступ.';render()}},10000);
+ db=LS;user={canEdit:function(){return Promise.resolve(true)}};
+ if(!db){err='Увійдіть у claude.ai, щоб відкрити систему. Власник має надати вам доступ.';render();return}
+ try{isAdmin=!!(await user.canEdit())}catch(e){}
+ try{var ss=JSON.parse(sessionStorage.getItem('hm_s')||'null');if(ss){sess=ss;applySess()}}catch(e){}
+ 
+ function fail(e){err='Немає доступу до даних: '+(e&&e.message||'')+'. Попросіть власника надати доступ.';render()}
+ db.collection('products').onSnapshot(function(s){P=s.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(function(a,b){return a.code<b.code?-1:1});ready=true;render()},fail);
+ db.collection('sales').onSnapshot(function(s){S=s.docs.map(function(d){var x=d.data();return Object.assign({id:d.id},x,{items:x.items||[]})});render()},fail);
+ db.collection('staff').onSnapshot(function(s){ST={};s.docs.forEach(function(d){ST[d.id]=d.data()});stReady=true;chkSess();render()},fail);
+ db.collection('creds').onSnapshot(function(s){CR={};s.docs.forEach(function(d){CR[d.id]=d.data()});render()},function(){});
+ db.collection('shops').onSnapshot(function(s){SH=s.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(function(a,b){return (a.name||'')<(b.name||'')?-1:1});render()},function(){});
+ db.collection('requests').onSnapshot(function(s){RQ={};s.docs.forEach(function(d){RQ[d.id]=d.data()});render()},function(){});
+ db.doc('config/owner').onSnapshot(function(s){cfg=s.exists?s.data():null;render()},fail);
+ if(isAdmin){db.collection('costs').onSnapshot(function(s){C={};s.docs.forEach(function(d){C[d.id]=d.data().cost});render()},function(){});db.collection('log').orderBy('ts','desc').limit(150).onSnapshot(function(s){LG=s.docs.map(function(d){return d.data()});render()},function(){})}
+})();
+function render(){
+ var ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
+  $('role').innerHTML=sess?(owner?'👑 Власник':'🧑 '+esc(me.name))+' · <u data-act="logout" style="cursor:pointer">Вийти</u>':'';
+ if(err){$('app').innerHTML='<div class="card">'+esc(err)+'</div>';$('nav').innerHTML='';return}
+ if(!ready||cfg===undefined||!stReady){$('app').innerHTML='<div class="card mu">Завантаження…</div>';return}
+ if(!sess){$('app').innerHTML=vLogin();$('nav').innerHTML='';return}
+ var T=[['till','🛒','Каса'],['cal','📅','Календар']];if(owner){T.unshift(['dash','📊','Огляд']);T.push(['prod','📦','Товари'],['team','👥','Команда'+(Object.keys(RQ).length?' ('+Object.keys(RQ).length+')':'')],['log','📜','Журнал'])}
+ T.push(['shops','🏪','Адреси'],['me','⚙️','Профіль']);$('nav').innerHTML=T.map(function(t){return '<button data-tab="'+t[0]+'" class="'+(tab==t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('');
+ $('app').innerHTML=tab=='dash'&&owner?vDash():tab=='prod'&&owner?vProd():tab=='shops'?vShops():tab=='me'?vMe():tab=='team'&&owner?vTeam():tab=='log'&&owner?vLog():tab=='cal'?vCal():vTill();
+ if(aid&&$(aid)){$(aid).focus();try{$(aid).setSelectionRange(pos,pos)}catch(e){}}
+}
+function vTill(){
+ var qq=q.toLowerCase(),L=P.filter(function(p){return !qq||(p.name+' '+p.code).toLowerCase().indexOf(qq)>=0});
+ var h=(owner?'':myDay())+'<input id="q" placeholder="🔍 Пошук або код (HM-0001) + Enter" value="'+esc(q)+'">';
+ if(!P.length)h+='<div class="card mu">Товарів ще немає. '+(owner?'Додайте їх у вкладці «Товари».':'Власник ще не додав товари.')+'</div>';
+ h+='<div class="grid">'+L.map(function(p){var s=stock(p);return '<button class="tile'+(s<=0?' off':'')+'" data-add="'+p.id+'"><span class="code">'+esc(p.code)+'</span><b>'+esc(p.name)+'</b><span class="pr">'+money(p.price)+'</span><span class="stk'+(s<=3?' low':'')+'">'+s+' шт</span></button>'}).join('')+'</div>';
+ var sub=sum();
+ h+='<div class="card"><h3>🧾 Чек</h3>';
+ if(!cart.length)h+='<div class="mu">Торкніться товару, щоб додати</div>';
+ cart.forEach(function(c){var p=P.filter(function(x){return x.id==c.pid})[0];if(!p)return;h+='<div class="line"><div><b>'+esc(p.name)+'</b><div class="mu">'+money(p.price)+'</div></div><div class="q"><button data-q="'+p.id+'" data-d="-1">−</button><b>'+c.qty+'</b><button data-q="'+p.id+'" data-d="1">+</button></div></div>'});
+ if(cart.length){
+  if(SH.length)h+=shopSel();h+='<label class="mu">Знижка, %</label><input id="ds" type="number" min="0" max="100" value="0" inputmode="decimal"><div class="seg"><button data-pay="cash" class="'+(pay=='cash'?'on':'')+'">💵 Готівка</button><button data-pay="card" class="'+(pay=='card'?'on':'')+'">💳 Картка</button></div>';
+  if(owner)h+='<label class="mu">Дата й час (для запису заднім числом)</label><input id="dt" type="datetime-local">';
+  h+='<div class="tot"><span>Разом</span><span id="tt">'+money(sub)+'</span></div><button class="btn" data-act="sell">Оформити продаж</button>';
+ }
+ return h+'</div>';
+}
+function recs(a){
+ if(!a.length)return '<div class="mu">Продажів немає</div>';
+ return a.slice().sort(function(x,y){return new Date(x.ts)-new Date(y.ts)}).map(function(s){return '<div class="rw"><div><b>'+tm(new Date(s.ts))+'</b> · '+(s.pay=='card'?'💳':'💵')+' · '+esc(nm(s.by))+(s.shop?' · 🏪 '+esc(s.shop):'')+'<div class="mu">'+s.items.map(function(i){return esc(i.code)+' '+esc(i.name)+' ×'+i.qty}).join(', ')+(s.disc?' · −'+s.disc+'%':'')+'</div></div><div style="display:flex;gap:6px;align-items:center"><b>'+money(s.total)+'</b>'+(owner?'<button class="sm" data-rs="'+s.id+'">'+(delId==s.id?'Точно?':'✕')+'</button>':'')+'</div></div>'}).join('');
+}
+var MN=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+function vCal(){
+ var y=cur.getFullYear(),m=cur.getMonth(),f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),by={},tot=0,mx=1,A=mine();
+ A.forEach(function(s){var d=new Date(s.ts);if(d.getFullYear()==y&&d.getMonth()==m){by[dk(d)]=(by[dk(d)]||0)+s.total;tot+=s.total}});
+ for(var k in by)if(by[k]>mx)mx=by[k];
+ var h=(owner?fsel():'')+'<div class="card"><div class="hd"><button data-m="-1">‹</button><span>'+MN[m]+' '+y+'</span><button data-m="1">›</button></div><div class="cal">';
+ ['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].forEach(function(d){h+='<div class="dh">'+d+'</div>'});
+ for(var i=0;i<f;i++)h+='<div class="d e"></div>';
+ for(var d=1;d<=n;d++){var key=y+'-'+p2(m+1)+'-'+p2(d);h+='<button class="d'+(key==dk(new Date())?' t':'')+(key==sel?' sel':'')+'" style="--h:'+(by[key]?Math.round(15+by[key]/mx*60):0)+'" data-day="'+key+'">'+d+(by[key]?'<b>'+Math.round(by[key])+'</b>':'')+'</button>'}
+ h+='</div><div class="mu" style="margin-top:10px">'+(owner?'Усього':'Ваші продажі')+' за місяць: <b>'+money(tot)+'</b></div></div>';
+ var ds=A.filter(function(s){return dk(new Date(s.ts))==sel});
+ return h+'<div class="card"><div class="hd"><span>'+sel.split('-').reverse().join('.')+'</span><span>'+money(ds.reduce(function(a,s){return a+s.total},0))+'</span></div>'+recs(ds)+'</div>';
+}
+function agg(a,b,w){
+ var r={rev:0,n:0,pf:0,by:{},pr:{}};
+ S.forEach(function(s){var d=new Date(s.ts);if(d>=a&&d<b&&(!w||s.by==w)){r.rev+=s.total;r.n++;var k=1-(s.disc||0)/100;s.items.forEach(function(i){r.pf+=i.price*i.qty*k-(C[i.pid]||0)*i.qty;r.pr[i.name]=(r.pr[i.name]||0)+i.qty});r.by[s.by]=(r.by[s.by]||0)+s.total}});return r;
+}
+function vDash(){
+ var N=new Date(),t0=new Date(N.getFullYear(),N.getMonth(),N.getDate()),t1=new Date(t0.getTime()+864e5),m0=new Date(N.getFullYear(),N.getMonth(),1),m1=new Date(N.getFullYear(),N.getMonth()+1,1);
+ var T=agg(t0,t1),M=agg(m0,m1);
+ var h='<div class="hero"><small>Виручка сьогодні</small><div class="big">'+money(T.rev)+'</div><small>'+T.n+' чек(ів)</small></div>';
+ h+='<div class="st3"><div><span class="mu">Виручка за місяць</span><b>'+money(M.rev)+'</b></div><div><span class="mu">Прибуток за місяць</span><b>'+money(M.pf)+'</b></div><div><span class="mu">Чеків за місяць</span><b>'+M.n+'</b></div><div><span class="mu">Середній чек</span><b>'+money(M.n?M.rev/M.n:0)+'</b></div></div>';
+ var D=[],mx=1;for(var i=6;i>=0;i--){var a=new Date(t0.getTime()-i*864e5),r=agg(a,new Date(a.getTime()+864e5));D.push([a,r.rev]);if(r.rev>mx)mx=r.rev}
+ h+='<div class="card"><h3>Останні 7 днів</h3><div class="bars">'+D.map(function(x){return '<div>'+(x[1]?Math.round(x[1]):'')+'<i style="height:'+Math.round(x[1]/mx*80)+'%"></i>'+['Нд','Пн','Вт','Ср','Чт','Пт','Сб'][x[0].getDay()]+'</div>'}).join('')+'</div></div>';
+ var tp=Object.keys(M.pr).sort(function(a,b){return M.pr[b]-M.pr[a]}).slice(0,5);
+ h+='<div class="card"><h3>🔥 Топ товарів місяця</h3>'+(tp.length?tp.map(function(k){return '<div style="margin-bottom:8px"><div class="rw" style="border:0;padding:0"><span>'+esc(k)+'</span><b>'+M.pr[k]+' шт</b></div><div class="hb" style="width:'+Math.round(M.pr[k]/M.pr[tp[0]]*100)+'%"></div></div>'}).join(''):'<div class="mu">Ще немає даних</div>')+'</div>';
+ var tb=Object.keys(M.by);
+ h+='<div class="card"><h3>👥 Команда (місяць)</h3>'+(tb.length?tb.sort(function(a,b){return M.by[b]-M.by[a]}).map(function(k){return '<div class="rw"><span>'+esc(nm(k))+'</span><b>'+money(M.by[k])+'</b></div>'}).join(''):'<div class="mu">Ще немає продажів</div>')+'<div class="mu" style="margin-top:8px">Облікові записи працівників — у вкладці «Команда».</div></div>';
+ var lw=P.filter(function(p){return stock(p)<=3});
+ h+='<div class="card"><h3>⚠️ Закінчується на складі</h3>'+(lw.length?lw.map(function(p){return '<div class="rw"><span><span class="code">'+esc(p.code)+'</span> '+esc(p.name)+'</span><b class="low">'+stock(p)+' шт</b></div>'}).join(''):'<div class="mu">Усе в наявності</div>')+'</div>';
+ return h+'<button class="btn" data-act="csv">⬇️ Експорт продажів (CSV)</button>';
+}
+function vProd(){
+ var h='<div class="card"><h3>➕ Новий товар</h3><input id="pn" placeholder="Назва (напр. Чохол iPhone 15)"><div class="pi"><input id="pp" type="number" min="0" placeholder="Ціна ₴" inputmode="decimal"><input id="pc" type="number" min="0" placeholder="Собівартість ₴" inputmode="decimal"><input id="ps" type="number" min="0" placeholder="Кількість" inputmode="numeric"></div><button class="btn" data-act="addp">Додати (код створиться автоматично)</button></div><div class="card"><h3>📦 Товари ('+P.length+')</h3>';
+ P.forEach(function(p){h+='<div style="padding:10px 0;border-top:1px solid var(--bd)"><div class="rw" style="border:0;padding:0 0 6px"><span><span class="code">'+esc(p.code)+'</span> <b>'+esc(p.name)+'</b></span><button class="sm" data-del="'+p.id+'">'+(delId==p.id?'Точно?':'✕')+'</button></div><div class="pi"><input type="number" value="'+p.price+'" data-id="'+p.id+'" data-f="price" title="Ціна"><input type="number" value="'+(C[p.id]==null?'':C[p.id])+'" placeholder="собів." data-id="'+p.id+'" data-f="cost" title="Собівартість"><input type="number" value="'+stock(p)+'" data-id="'+p.id+'" data-f="stock" title="Залишок"></div></div>'});
+ return h+'<div class="mu">Поля в рядку: ціна · собівартість · залишок</div></div>';
+}
+function add(id){var p=P.filter(function(x){return x.id==id})[0];if(!p)return;var c=inCart(id);if((c?c.qty:0)+1>stock(p)){toast('Немає на складі');return}if(c)c.qty++;else cart.push({pid:id,qty:1});render()}
+async function sell(){
+ var d=Math.min(100,Math.max(0,parseFloat($('ds').value)||0)),sub=sum();if(!cart.length)return;
+ var items=cart.map(function(c){var p=P.filter(function(x){return x.id==c.pid})[0];return {pid:p.id,code:p.code,name:p.name,price:p.price,qty:c.qty}});
+ var dt=owner&&$('dt')&&$('dt').value?new Date($('dt').value):new Date();
+ try{await db.collection('sales').add({ts:dt.toISOString(),items:items,disc:d,total:Math.round(sub*(1-d/100)*100)/100,pay:pay,by:me.id||'',shop:$('sh')?$('sh').options[$('sh').selectedIndex].text:''});lg('sale',money(sub*(1-d/100)));toast('Продано ✓ '+money(sub*(1-d/100)));cart=[];render()}catch(e){toast('Помилка: '+(e.message||e))}
+}
+async function addp(){
+ var n=$('pn').value.trim(),pr=parseFloat($('pp').value),c=parseFloat($('pc').value),st=parseInt($('ps').value)||0;
+ if(!n||isNaN(pr)||pr<0){toast('Вкажіть назву і ціну');return}
+ var mx=0;P.forEach(function(p){var k=parseInt(String(p.code).replace(/\D/g,''))||0;if(k>mx)mx=k});
+ var id='p'+Date.now();
+ try{await db.doc('products/'+id).set({code:'HM-'+String(mx+1).padStart(4,'0'),name:n,price:pr,stock0:st});if(!isNaN(c))await db.doc('costs/'+id).set({cost:c});lg('product_add',n);toast('Товар додано ✓')}catch(e){toast('Помилка: '+(e.message||e))}
+}
+async function csv(){
+ var rows=['Дата;Час;Працівник;Товари;Знижка %;Оплата;Сума'];
+ S.slice().sort(function(a,b){return new Date(a.ts)-new Date(b.ts)}).forEach(function(s){var d=new Date(s.ts);rows.push([dk(d),tm(d),nm(s.by),s.items.map(function(i){return i.code+' '+i.name+' x'+i.qty}).join(' | '),s.disc||0,s.pay,s.total].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(';'))});
+ try{var u=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='homyak-sales.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000)}catch(e){}
+}
+function lg(act,info){try{db.collection('log').add({ts:new Date().toISOString(),who:me.id,act:act,info:info||''})}catch(e){}}
+async function hp(pw,salt){var enc=new TextEncoder(),k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']),b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:100000,hash:'SHA-256'},k,256);return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function newSalt(){var a=new Uint8Array(12);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function applySess(){if(!sess)return;if((MODE=='owner')!=(sess.role=='owner')){sess=null;try{sessionStorage.removeItem('hm_s')}catch(e){}return}if(sess.role=='owner'&&!isAdmin){sess=null;return}owner=sess.role=='owner';me={id:sess.id,name:sess.name};if(!tab||(!owner&&['dash','prod','team','log'].indexOf(tab)>=0))tab=owner?'dash':'till'}
+function chkSess(){if(sess&&sess.role=='emp'){var s=ST[sess.id];if(!s||s.active===false)logout();else{sess.name=s.name;me.name=s.name}}}
+function start(s){sess=s;try{sessionStorage.setItem('hm_s',JSON.stringify(s))}catch(e){}applySess();lg('login','');render()}
+function logout(){sess=null;owner=false;cart=[];tab='';try{sessionStorage.removeItem('hm_s')}catch(e){}render()}
+async function doLogin(){
+ var pw=$('pw').value;lerr='';
+ try{if(lmode=='emp'){var l=$('lg').value.trim().toLowerCase(),s=ST[l],c=CR[l]||s;if(!s||s.active===false||(await hp(pw,c.salt))!==c.hash){lerr='Невірний логін або пароль';render();return}start({role:'emp',id:l,name:s.name})}
+ else{if(!isAdmin||!cfg||(await hp(pw,cfg.salt))!==cfg.hash){lerr='Невірний пароль';render();return}start({role:'owner',id:'owner',name:'Власник'})}}catch(e){lerr='Помилка входу';render()}
+}
+async function setOwner(){var a1=$('pw').value,a2=$('pw2').value;if(a1.length<6||a1!==a2){lerr='Пароль: мінімум 6 символів, обидва поля однакові';render();return}var s=newSalt();try{await db.doc('config/owner').set({salt:s,hash:await hp(a1,s)});start({role:'owner',id:'owner',name:'Власник'})}catch(e){lerr='Не вдалося зберегти пароль'; render()}}
+async function addSt(){var n=$('sn').value.trim(),l=$('sl').value.trim().toLowerCase(),pw=$('sp').value;if(!n||!/^[a-z0-9_.-]{3,24}$/.test(l)||pw.length<6){toast('Потрібні ім’я, логін (3–24 лат. символи) і пароль від 6 символів');return}if(ST[l]||l=='owner'){toast('Такий логін уже є');return}var s=newSalt();try{await db.doc('staff/'+l).set({name:n,salt:s,hash:await hp(pw,s),active:true,created:new Date().toISOString()});lg('staff_add',l);toast('Працівника створено ✓')}catch(e){toast('Помилка')}}
+async function resetPw(id){var v=$('np_'+id).value;if(v.length<6){toast('Пароль від 6 символів');return}var s=newSalt();try{await db.doc('creds/'+id).set({salt:s,hash:await hp(v,s)});lg('staff_pw',id);toast('Пароль змінено ✓')}catch(e){toast('Помилка')}}
+var lok='';
+function canShops(){return owner||!!(ST[me.id]&&ST[me.id].shops)}
+function shopSel(){return '<label class="mu">Магазин</label><select id="sh">'+SH.map(function(s){return '<option value="'+esc(s.id)+'"'+(shSel==s.id?' selected':'')+'>'+esc(s.name)+'</option>'}).join('')+'</select>'}
+function vShops(){
+ var ce=canShops(),h='';
+ if(ce)h+='<div class="card"><h3>➕ Новий магазин</h3><input id="sh_n" placeholder="Назва (напр. Хомяк — ТЦ Центр)"><input id="sh_a" placeholder="Адреса"><div class="pi"><input id="sh_p" placeholder="Телефон"><input id="sh_w" placeholder="Графік (9–20)"></div><button class="btn" data-act="addsh">Додати адресу</button></div>';
+ h+='<div class="card"><h3>🏪 Адреси магазинів ('+SH.length+')</h3>';
+ if(!SH.length)h+='<div class="mu">Адрес ще немає</div>';
+ SH.forEach(function(s){
+  if(ce){var f=function(k,ph){return '<input value="'+esc(s[k]||'')+'" placeholder="'+ph+'" data-shid="'+s.id+'" data-sf="'+k+'">'};
+   h+='<div style="padding:10px 0;border-top:1px solid var(--bd)">'+f('name','Назва')+f('address','Адреса')+'<div class="pi">'+f('phone','Телефон')+f('hours','Графік')+'<button class="sm" data-shd="'+s.id+'">'+(delId==s.id?'Точно?':'✕')+'</button></div></div>'}
+  else h+='<div class="rw"><div><b>'+esc(s.name)+'</b><div>'+esc(s.address)+'</div><div class="mu">'+esc(s.phone||'')+(s.hours?' · '+esc(s.hours):'')+'</div></div></div>'});
+ return h+(ce?'':'<div class="mu" style="margin-top:8px">Змінювати адреси може лише власник або працівник з дозволом.</div>')+'</div>';
+}
+function vMe(){return '<div class="card"><h3>🔑 Змінити пароль</h3><div class="mu" style="margin-bottom:8px">Користувач: <b>'+esc(me.name)+'</b></div><input id="op" type="password" placeholder="Поточний пароль"><input id="np" type="password" placeholder="Новий пароль (мін. 6 символів)"><input id="np2" type="password" placeholder="Повторіть новий пароль"><button class="btn" data-act="chpw">Змінити пароль</button></div>'}
+async function addSh(){var n=$('sh_n').value.trim(),a=$('sh_a').value.trim();if(!n||!a){toast('Вкажіть назву й адресу');return}try{await db.collection('shops').add({name:n,address:a,phone:$('sh_p').value.trim(),hours:$('sh_w').value.trim()});lg('shop_add',n);toast('Адресу додано ✓')}catch(e){toast('Помилка')}}
+async function chPw(){
+ var o=$('op').value,a=$('np').value,b=$('np2').value;
+ if(a.length<6||a!==b){toast('Новий пароль: від 6 символів, обидва поля однакові');return}
+ try{var s=newSalt(),h=await hp(a,s);
+  if(owner){if(!cfg||(await hp(o,cfg.salt))!==cfg.hash){toast('Невірний поточний пароль');return}await db.doc('config/owner').set({salt:s,hash:h})}
+  else{var c=CR[me.id]||ST[me.id];if(!c||(await hp(o,c.salt))!==c.hash){toast('Невірний поточний пароль');return}await db.doc('creds/'+me.id).set({salt:s,hash:h})}
+  lg('pw_change','');toast('Пароль змінено ✓')}catch(e){toast('Помилка')}
+}
+async function reg(){var n=$('rn').value.trim(),l=$('rl').value.trim().toLowerCase(),a=$('pw').value,b=$('pw2').value;lok='';
+ if(!n||!/^[a-z0-9_.-]{3,24}$/.test(l)||a.length<6||a!==b){lerr='Ім’я, логін (3–24 латинських символи) і однаковий пароль від 6 символів';render();return}
+ if(ST[l]||RQ[l]||l=='owner'){lerr='Такий логін уже зайнятий';render();return}
+ var s=newSalt();try{await db.doc('requests/'+l).set({name:n,salt:s,hash:await hp(a,s),ts:new Date().toISOString()});lerr='';lmode='emp';lok='Заявку надіслано ✓ Увійти можна після схвалення власником.';render()}catch(e){lerr='Не вдалося надіслати заявку. Перевірте, що ви отримали доступ в claude.ai.';render()}}
+async function approve(l){var r=RQ[l];if(!r||ST[l])return;try{await db.doc('staff/'+l).set({name:r.name,salt:r.salt,hash:r.hash,active:true,created:new Date().toISOString()});await db.doc('requests/'+l).delete();lg('staff_add',l+' (реєстрація)');toast('Схвалено ✓')}catch(e){toast('Помилка')}}
+function reqCard(){var k=Object.keys(RQ);if(!k.length)return '';return '<div class="card"><h3>📝 Заявки на реєстрацію ('+k.length+')</h3>'+k.map(function(l){return '<div class="rw"><span><b>'+esc(RQ[l].name)+'</b> <span class="code">'+esc(l)+'</span></span><span style="display:flex;gap:6px"><button class="sm" style="color:var(--ok)" data-ap="'+esc(l)+'">Схвалити</button><button class="sm" data-rj="'+esc(l)+'">Відхилити</button></span></div>'}).join('')+'</div>'}
+function vLogin(){
+ var h='<div class="card">'+(MODE=='owner'?'<h3 style="margin:0 0 10px">👑 Вхід власника</h3>':'<div class="seg"><button data-lm="emp" class="'+(lmode=='emp'?'on':'')+'">🧑 Вхід</button><button data-lm="reg" class="'+(lmode=='reg'?'on':'')+'">📝 Реєстрація</button></div>')+'';
+ if(lmode=='reg')h+='<div class="mu" style="margin-bottom:8px">Заповніть заявку — власник підтвердить її, і ви зможете увійти.</div><input id="rn" placeholder="Ім’я та прізвище"><input id="rl" placeholder="Логін (латиницею, напр. olena)" autocapitalize="none"><input id="pw" type="password" placeholder="Пароль (мін. 6 символів)"><input id="pw2" type="password" placeholder="Повторіть пароль"><button class="btn" data-act="reg">Надіслати заявку</button>';
+ else if(lmode=='emp')h+='<input id="lg" placeholder="Логін" autocapitalize="none" autocomplete="username"><input id="pw" type="password" placeholder="Пароль" autocomplete="current-password"><button class="btn" data-act="login">Увійти</button>';
+ else if(!isAdmin)h+='<div class="mu">Вхід власника доступний лише з акаунта власника в claude.ai.</div>';
+ else if(!cfg)h+='<div class="mu" style="margin-bottom:8px">Перший вхід: придумайте пароль власника.</div><input id="pw" type="password" placeholder="Пароль (мін. 6 символів)"><input id="pw2" type="password" placeholder="Повторіть пароль"><button class="btn" data-act="setowner">Створити й увійти</button>';
+ else h+='<input id="pw" type="password" placeholder="Пароль власника"><button class="btn" data-act="login">Увійти</button>';
+ return h+(lok?'<div style="margin-top:8px;color:var(--ok)">'+esc(lok)+'</div>':'')+(lerr?'<div class="low" style="margin-top:8px">'+esc(lerr)+'</div>':'')+'</div>';
+}
+function myDay(){var N=new Date(),a=new Date(N.getFullYear(),N.getMonth(),N.getDate()),r=agg(a,new Date(a.getTime()+864e5),me.id);return '<div class="hero"><small>Привіт, '+esc(me.name)+'! Ваші продажі сьогодні</small><div class="big">'+money(r.rev)+'</div><small>'+r.n+' чек(ів)</small></div>'}
+function fsel(){return '<select id="fl"><option value="all"'+(fl=='all'?' selected':'')+'>Усі працівники</option><option value="owner"'+(fl=='owner'?' selected':'')+'>Власник</option>'+Object.keys(ST).map(function(k){return '<option value="'+esc(k)+'"'+(fl==k?' selected':'')+'>'+esc(ST[k].name)+'</option>'}).join('')+'</select>'}
+function vTeam(){
+ var N=new Date(),M=agg(new Date(N.getFullYear(),N.getMonth(),1),new Date(N.getFullYear(),N.getMonth()+1,1)),ks=Object.keys(ST);
+ var h=reqCard()+'<div class="card"><h3>➕ Новий працівник</h3><input id="sn" placeholder="Ім’я"><input id="sl" placeholder="Логін (латиницею, напр. olena)" autocapitalize="none"><input id="sp" placeholder="Пароль (мін. 6 символів)"><button class="btn" data-act="addst">Створити обліковий запис</button></div><div class="card"><h3>👥 Працівники ('+ks.length+')</h3>';
+ if(!ks.length)h+='<div class="mu">Ще немає працівників</div>';
+ ks.forEach(function(k){var s=ST[k],on=s.active!==false,la=LG.filter(function(l){return l.who==k})[0],d=la&&new Date(la.ts);
+  h+='<div style="padding:10px 0;border-top:1px solid var(--bd)"><div class="rw" style="border:0;padding:0"><span><b>'+esc(s.name)+'</b> <span class="code">'+esc(k)+'</span> '+(on?'':'<span class="low">заблоковано</span>')+'</span><b>'+money(M.by[k]||0)+'</b></div><div class="mu">Остання дія: '+(d?dk(d).split('-').reverse().join('.')+' '+tm(d):'—')+'</div><div class="pi" style="margin-top:6px"><input id="np_'+esc(k)+'" placeholder="Новий пароль"><button class="sm" style="color:var(--tx)" data-rp="'+esc(k)+'">Змінити</button></div><div class="pi" style="margin-top:6px"><button class="sm" style="color:var(--tx)" data-tg="'+esc(k)+'">'+(on?'Заблокувати':'Розблокувати')+'</button><button class="sm" style="color:var(--tx)" data-sp="'+esc(k)+'">'+(s.shops?'🏪 Адреси: дозволено':'🏪 Адреси: ні')+'</button><button class="sm" data-sd="'+esc(k)+'">'+(delId==k?'Точно видалити?':'Видалити')+'</button></div></div>'});
+ return h+'</div>';
+}
+var AN={login:'🔑 Вхід',sale:'🧾 Продаж',sale_del:'🗑 Видалено чек',product_add:'➕ Новий товар',product_del:'➖ Видалено товар',price:'💲 Зміна ціни',staff_add:'👤 Новий працівник',staff_del:'👤 Видалено працівника',staff_toggle:'🔒 Блок/розблок',pw_change:'🔑 Змінено пароль',shop_add:'🏪 Нова адреса',shop_edit:'🏪 Зміна адреси',shop_del:'🏪 Видалено адресу',staff_shops:'🏪 Права на адреси',reg_reject:'📝 Відхилено заявку',staff_pw:'🔑 Зміна пароля'};
+function vLog(){return '<div class="card"><h3>📜 Журнал дій (останні 150)</h3>'+(LG.length?LG.map(function(l){var d=new Date(l.ts);return '<div class="rw"><div><b>'+(AN[l.act]||esc(l.act))+'</b><div class="mu">'+esc(l.info)+'</div></div><div class="mu" style="text-align:right">'+esc(nm(l.who))+'<br>'+dk(d).split('-').reverse().join('.')+' '+tm(d)+'</div></div>'}).join(''):'<div class="mu">Журнал порожній</div>')+'</div>'}
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-tab],[data-act],[data-add],[data-q],[data-pay],[data-del],[data-rs],[data-m],[data-day],[data-lm],[data-tg],[data-rp],[data-sd],[data-ap],[data-rj],[data-sp],[data-shd]');if(!t)return;var a=t.dataset;
+ if(a.tab){tab=a.tab;delId=null;render()}
+ else if(a.add)add(a.add);
+ else if(a.q){var c=inCart(a.q),p=P.filter(function(x){return x.id==a.q})[0],d=+a.d;if(c){if(d>0&&c.qty+1>stock(p)){toast('Немає на складі');return}c.qty+=d;if(c.qty<=0)cart=cart.filter(function(x){return x!==c})}render()}
+ else if(a.pay){pay=a.pay;render()}
+ else if(a.m){cur=new Date(cur.getFullYear(),cur.getMonth()+(+a.m),1);render()}
+ else if(a.day){sel=a.day;render()}
+ else if(a.del){if(delId==a.del){lg('product_del',(P.filter(function(x){return x.id==a.del})[0]||{}).code);db.doc('products/'+a.del).delete();db.doc('costs/'+a.del).delete().catch(function(){});delId=null}else{delId=a.del;render()}}
+ else if(a.rs){if(delId==a.rs){lg('sale_del',a.rs);db.doc('sales/'+a.rs).delete();delId=null}else{delId=a.rs;render()}}
+ else if(a.lm){lmode=a.lm;lerr='';lok='';render()}
+ else if(a.tg){var s0=ST[a.tg];db.doc('staff/'+a.tg).update({active:!(s0.active!==false)});lg('staff_toggle',a.tg)}
+ else if(a.rp)resetPw(a.rp);
+ else if(a.ap)approve(a.ap);
+ else if(a.sp){db.doc('staff/'+a.sp).update({shops:!ST[a.sp].shops});lg('staff_shops',a.sp)}
+ else if(a.shd){if(delId==a.shd){db.doc('shops/'+a.shd).delete();lg('shop_del',a.shd);delId=null}else{delId=a.shd;render()}}
+ else if(a.act=='addsh')addSh();
+ else if(a.act=='chpw')chPw();
+ else if(a.rj){db.doc('requests/'+a.rj).delete();lg('reg_reject',a.rj)}
+ else if(a.act=='reg')reg();
+ else if(a.sd){if(delId==a.sd){db.doc('staff/'+a.sd).delete();db.doc('creds/'+a.sd).delete().catch(function(){});lg('staff_del',a.sd);delId=null}else{delId=a.sd;render()}}
+ else if(a.act=='login')doLogin();
+ else if(a.act=='setowner')setOwner();
+ else if(a.act=='logout')logout();
+ else if(a.act=='addst')addSt();
+ else if(a.act=='sell')sell();
+ else if(a.act=='addp')addp();
+ else if(a.act=='csv')csv();
+});
+document.addEventListener('input',function(e){
+ if(e.target.id=='q')q=e.target.value;
+ if(e.target.id=='ds'){var d=Math.min(100,Math.max(0,parseFloat(e.target.value)||0));$('tt').textContent=money(sum()*(1-d/100))}
+ if(e.target.id=='q'){var L=document.querySelectorAll('.tile');var qq=q.toLowerCase();P.forEach(function(p,i){if(L[i]&&false){}});render()}
+});
+document.addEventListener('keydown',function(e){
+ if(e.key=='Enter'&&(e.target.id=='pw'||e.target.id=='pw2'||e.target.id=='lg')){lmode=='reg'?reg():(lmode=='own'&&!cfg)?setOwner():doLogin()}
+ if(e.key=='Enter'&&e.target.id=='q'){var c=q.trim().toUpperCase(),p=P.filter(function(x){return x.code==c})[0];if(p){q='';add(p.id)}}
+});
+document.addEventListener('change',function(e){
+ var t=e.target;if(t.id=='fl'){fl=t.value;render();return}if(t.id=='sh'){shSel=t.value;return}if(t.dataset&&t.dataset.shid){var o={};o[t.dataset.sf]=t.value.trim();db.doc('shops/'+t.dataset.shid).update(o);lg('shop_edit',t.dataset.sf);return}var id=t.dataset&&t.dataset.id,f=t.dataset&&t.dataset.f;if(!id)return;var v=parseFloat(t.value);if(isNaN(v)||v<0)return;
+ var p=P.filter(function(x){return x.id==id})[0];
+ if(f=='price'){db.doc('products/'+id).update({price:v});lg('price',(p?p.code:id)+' → '+v)}
+ else if(f=='cost')db.doc('costs/'+id).set({cost:v});
+ else if(f=='stock'&&p)db.doc('products/'+id).update({stock0:v+sold(id)});
+});
+</script>
+</body>
+</html>
